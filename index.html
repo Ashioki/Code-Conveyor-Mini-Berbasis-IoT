@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SC / Smart Conveyor — Industrial Monitoring System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="#overview" class="brand-title">SC / SMART CONVEYOR</a>
+        <span class="brand-subtitle">INDUSTRIAL MONITORING SYSTEM</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#overview">OVERVIEW</a>
+        <a href="#monitoring">MONITORING</a>
+        <a href="#control">CONTROL</a>
+        <a href="#about">ABOUT</a>
+      </nav>
+
+      <div class="nav-status">
+        <div class="status-pill">
+          <span>FIREBASE</span>
+          <span id="nav-firebase-dot" class="dot dot-amber"></span>
+          <span id="nav-firebase-text" class="status-text">CONNECTING</span>
+        </div>
+        <div class="status-pill">
+          <span>ESP32</span>
+          <span id="nav-esp-dot" class="dot dot-amber"></span>
+          <span id="nav-esp-text" class="status-text">WAITING</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SECTION 1: HERO / OVERVIEW -->
+    <section id="overview" class="hero-section">
+      <p class="eyebrow">PROJECT 01 / IOT INDUSTRIAL SYSTEM</p>
+      <h1 class="hero-title">
+        MONITORING<br />
+        CONVEYOR
+      </h1>
+
+      <hr class="divider" />
+
+      <div class="hero-footer">
+        <div class="hero-tag">MONITORING &amp; AUTOMATIC PROTECTION SYSTEM</div>
+        <p class="hero-desc">
+          Real-time monitoring and intelligent protection<br />
+          for mini conveyor motor systems.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MONITORING -->
+    <section id="monitoring" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">MONITORING</h2>
+        <span id="monitoring-updated" class="meta-mono">
+          UPDATED: — (WAITING FOR ESP32 DATA)
+        </span>
+      </div>
+
+      <hr class="divider" />
+
+      <!-- STALE WARNING BANNER -->
+      <div id="stale-banner" class="alert-banner hidden">
+        No new data from the ESP32 within the time limit. The values below may be out of date.
+      </div>
+
+      <div class="monitoring-grid">
+        <!-- LEFT: MOTOR TEMPERATURE -->
+        <div class="temp-panel">
+          <span class="field-label">MOTOR TEMPERATURE</span>
+          <div class="temp-readout">
+            <span id="temp-value" class="temp-number">--.-</span>
+            <span class="temp-unit">°C</span>
+          </div>
+        </div>
+
+        <!-- RIGHT: TELEMETRY LIST -->
+        <div class="telemetry-list">
+          <div class="data-row">
+            <span class="row-label">Motor</span>
+            <span class="row-value">
+              <span id="mon-motor-dot" class="dot dot-muted"></span>
+              <span id="mon-motor-text">OFF</span>
+            </span>
+          </div>
+
+          <div class="data-row">
+            <span class="row-label">Vibration</span>
+            <span class="row-value">
+              <span id="mon-vib-dot" class="dot dot-green"></span>
+              <span id="mon-vib-text">NORMAL</span>
+            </span>
+          </div>
+
+          <div class="data-row">
+            <span class="row-label">Protection</span>
+            <span class="row-value">
+              <span id="mon-prot-dot" class="dot dot-muted"></span>
+              <span id="mon-prot-text">INACTIVE</span>
+            </span>
+          </div>
+
+          <div class="data-row">
+            <span class="row-label">Emergency</span>
+            <span class="row-value">
+              <span id="mon-emerg-dot" class="dot dot-muted"></span>
+              <span id="mon-emerg-text">INACTIVE</span>
+            </span>
+          </div>
+
+          <div class="data-row">
+            <span class="row-label">Temperature sensor</span>
+            <span class="row-value">
+              <span id="mon-sensor-dot" class="dot dot-green"></span>
+              <span id="mon-sensor-text">CONNECTED</span>
+            </span>
+          </div>
+
+          <div class="data-row">
+            <span class="row-label">Motor PWM</span>
+            <span class="row-value">
+              <span id="mon-pwm-dot" class="dot dot-green"></span>
+              <span id="mon-pwm-text">0</span>
+            </span>
+          </div>
+
+          <div class="data-row">
+            <span class="row-label">Relay</span>
+            <span class="row-value">
+              <span id="mon-relay-dot" class="dot dot-muted"></span>
+              <span id="mon-relay-text">OFF</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SYSTEM CONTROL -->
+    <section id="control" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">SYSTEM CONTROL</h2>
+        <span id="auth-status" class="meta-mono">AUTH: ANONYMOUS, CONNECTING...</span>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="control-grid">
+        <!-- LEFT: 2x2 ACTION BUTTONS -->
+        <div>
+          <div class="button-grid">
+            <button id="btn-motor-on" type="button" class="ctrl-btn">
+              <span class="btn-title">MOTOR ON</span>
+              <span class="btn-sub">
+                <span id="sub-motor-on-dot" class="dot dot-muted"></span>
+                <span id="sub-motor-on-text">STANDBY</span>
+              </span>
+            </button>
+
+            <button id="btn-motor-off" type="button" class="ctrl-btn is-active-light">
+              <span class="btn-title">MOTOR OFF</span>
+              <span class="btn-sub">
+                <span id="sub-motor-off-dot" class="dot dot-muted"></span>
+                <span id="sub-motor-off-text">STOPPED</span>
+              </span>
+            </button>
+
+            <button id="btn-emergency" type="button" class="ctrl-btn">
+              <span class="btn-title">EMERGENCY STOP</span>
+              <span class="btn-sub">
+                <span id="sub-emergency-dot" class="dot dot-muted"></span>
+                <span id="sub-emergency-text">READY</span>
+              </span>
+            </button>
+
+            <button id="btn-reset" type="button" class="ctrl-btn">
+              <span class="btn-title">RESET SYSTEM</span>
+              <span class="btn-sub">
+                <span id="sub-reset-dot" class="dot dot-muted"></span>
+                <span id="sub-reset-text">READY</span>
+              </span>
+            </button>
+          </div>
+
+          <p class="control-note">
+            A command written to Firebase is not a confirmed action. Check the actual<br />
+            motor state, which comes from the ESP32.
+          </p>
+        </div>
+
+        <!-- RIGHT: COMMAND FEEDBACK TABLE -->
+        <div class="telemetry-list control-summary">
+          <div class="data-row">
+            <span class="row-label">Last command sent</span>
+            <span id="ctrl-last-cmd" class="row-value">NONE IN THIS SESSION</span>
+          </div>
+
+          <div class="data-row">
+            <span class="row-label">Written in database</span>
+            <span id="ctrl-db-written" class="row-value">
+              MOTOR=— / EMERGENCY=— / RESET=—
+            </span>
+          </div>
+
+          <div class="data-row">
+            <span class="row-label">Actual motor state</span>
+            <span class="row-value">
+              <span id="ctrl-actual-dot" class="dot dot-muted"></span>
+              <span id="ctrl-actual-text">OFF</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SYSTEM STATUS & ABOUT -->
+    <section id="about" class="bottom-cards">
+      <div class="panel-card">
+        <div class="section-header">
+          <h2 class="section-title">SYSTEM STATUS</h2>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="status-two-col">
+          <div class="telemetry-list">
+            <div class="data-row">
+              <span class="row-label">Overall</span>
+              <span class="row-value">
+                <span id="sys-overall-dot" class="dot dot-amber"></span>
+                <span id="sys-overall-text">WAITING FOR ESP32</span>
+              </span>
+            </div>
+
+            <div class="data-row">
+              <span class="row-label">Firebase</span>
+              <span class="row-value">
+                <span id="sys-firebase-dot" class="dot dot-amber"></span>
+                <span id="sys-firebase-text">CONNECTING</span>
+              </span>
+            </div>
+
+            <div class="data-row">
+              <span class="row-label">Sensor</span>
+              <span class="row-value">
+                <span id="sys-sensor-dot" class="dot dot-green"></span>
+                <span id="sys-sensor-text">CONNECTED</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="telemetry-list">
+            <div class="data-row">
+              <span class="row-label">WiFi (from ESP32 data)</span>
+              <span class="row-value">
+                <span id="sys-wifi-dot" class="dot dot-amber"></span>
+                <span id="sys-wifi-text">NO RECENT DATA</span>
+              </span>
+            </div>
+
+            <div class="data-row">
+              <span class="row-label">Motor</span>
+              <span class="row-value">
+                <span id="sys-motor-dot" class="dot dot-muted"></span>
+                <span id="sys-motor-text">OFF</span>
+              </span>
+            </div>
+
+            <div class="data-row">
+              <span class="row-label">Protection</span>
+              <span class="row-value">
+                <span id="sys-prot-dot" class="dot dot-muted"></span>
+                <span id="sys-prot-text">INACTIVE</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card about-card">
+        <span class="field-label">ABOUT</span>
+        <p class="about-text">
+          A mini conveyor with an ESP32 that reads motor temperature and vibration,<br />
+          drives the motor, and cuts it off when protection or emergency conditions<br />
+          occur. This dashboard reads and writes the same Firebase Realtime Database.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

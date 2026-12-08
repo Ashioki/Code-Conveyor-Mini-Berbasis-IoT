@@ -1,0 +1,493 @@
+:root {
+  --bg-main: #202124;
+  --bg-surface: #26272b;
+  --bg-card: #28292e;
+  --bg-card-hover: #303238;
+  --border-color: #3a3c42;
+
+  --text-primary: #f2f3f5;
+  --text-secondary: #9aa0a6;
+  --text-muted: #767b82;
+
+  --color-green: #69c779;
+  --color-amber: #d8b256;
+  --color-red: #df7770;
+  --color-light-btn: #f2f3f5;
+  --color-dark-text: #1c1d20;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--bg-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* TOP NAVIGATION */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(32, 33, 36, 0.95);
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(8px);
+}
+
+.topbar-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.brand-title {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.brand-subtitle {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover {
+  color: var(--text-primary);
+}
+
+.nav-status {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.status-text {
+  color: var(--text-primary);
+}
+
+/* STATUS DOTS */
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.dot-green {
+  background-color: var(--color-green);
+}
+
+.dot-amber {
+  background-color: var(--color-amber);
+}
+
+.dot-red {
+  background-color: var(--color-red);
+}
+
+.dot-muted {
+  background-color: var(--text-muted);
+}
+
+/* MAIN CONTAINER */
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 32px 80px;
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--border-color);
+  margin: 22px 0 32px;
+}
+
+/* HERO SECTION */
+.hero-section {
+  padding: 72px 0 64px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  font-size: clamp(3.2rem, 8.8vw, 7.6rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: 52px;
+}
+
+.hero-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.hero-tag {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.09em;
+  color: var(--text-primary);
+}
+
+.hero-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  max-width: 380px;
+}
+
+/* SECTIONS */
+.section-block {
+  padding: 64px 0;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.section-title {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
+}
+
+.meta-mono {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+/* STALE WARNING BANNER */
+.alert-banner {
+  border: 1px solid rgba(216, 178, 86, 0.65);
+  background-color: rgba(216, 178, 86, 0.05);
+  color: var(--color-amber);
+  font-size: 0.84rem;
+  padding: 14px 18px;
+  margin-bottom: 36px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* MONITORING GRID */
+.monitoring-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.temp-panel {
+  padding-top: 24px;
+}
+
+.field-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.temp-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.temp-number {
+  font-size: clamp(4.5rem, 8vw, 7.2rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.temp-unit {
+  font-size: 2.3rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* KEY-VALUE TELEMETRY ROWS */
+.telemetry-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.data-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-color);
+  gap: 16px;
+}
+
+.row-label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.row-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+/* SYSTEM CONTROL */
+.control-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.ctrl-btn {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 24px 22px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 112px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+}
+
+.ctrl-btn:hover {
+  background-color: var(--bg-card-hover);
+  border-color: #52555e;
+}
+
+.ctrl-btn:active {
+  transform: translateY(1px);
+}
+
+.btn-title {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.btn-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  margin-top: 24px;
+}
+
+/* ACTIVE BUTTON STATES */
+.ctrl-btn.is-active-light {
+  background-color: var(--color-light-btn);
+  border-color: var(--color-light-btn);
+  color: var(--color-dark-text);
+}
+
+.ctrl-btn.is-active-light .btn-sub {
+  color: #4b4f56;
+}
+
+.ctrl-btn.is-active-green {
+  background-color: var(--color-green);
+  border-color: var(--color-green);
+  color: var(--color-dark-text);
+}
+
+.ctrl-btn.is-active-green .btn-sub {
+  color: #1b3820;
+}
+
+.ctrl-btn.is-active-danger {
+  background-color: var(--color-red);
+  border-color: var(--color-red);
+  color: var(--color-dark-text);
+}
+
+.ctrl-btn.is-active-danger .btn-sub {
+  color: #3d1917;
+}
+
+.control-note {
+  margin-top: 18px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.control-summary {
+  padding-top: 84px;
+}
+
+/* BOTTOM CARDS: SYSTEM STATUS & ABOUT */
+.bottom-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.panel-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  padding: 36px 40px;
+}
+
+.status-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+}
+
+.about-text {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .monitoring-grid,
+  .control-grid,
+  .status-two-col {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .control-summary {
+    padding-top: 0;
+  }
+
+  .brand-subtitle {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar-inner,
+  .container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .button-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-card {
+    padding: 24px 20px;
+  }
+
+  /* Efek fisik saat tombol diklik */
+.ctrl-btn:active {
+  transform: scale(0.98);
+}
+
+/* Warna kuning/amber untuk tombol RESET SYSTEM saat ditekan */
+.ctrl-btn.is-active-amber {
+  background-color: var(--color-amber);
+  border-color: var(--color-amber);
+  color: var(--color-dark-text);
+}
+
+.ctrl-btn.is-active-amber .btn-sub {
+  color: #362b10;
+}
+
+/* Penanda garis tepi putih pada tombol terakhir yang ditekan */
+.ctrl-btn.is-selected {
+  box-shadow: 0 0 0 2px var(--text-primary);
+}
+}
